@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANJIR MARKET</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#8a4b6f">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--plum:#5a2d4a;--fig:#8a4b6f;--rose:#e8b4c4;--blush:#fbeef0;--cream:#fffaf6;
+--leaf:#9bb89a;--leaf-d:#4f7a54;--honey:#f0c98a;--text:#3a2433;--muted:#8d7480;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,ui-rounded,"Segoe UI",Arial,sans-serif;background:var(--cream);color:var(--text)}
+header{background:linear-gradient(160deg,var(--rose),var(--blush));text-align:center;padding:26px 16px 30px;border-radius:0 0 36px 36px}
+.logo{font-size:30px;font-weight:800;color:var(--plum)}
+header p{margin:6px 0 0;color:var(--fig)}
+nav{display:flex;justify-content:center;gap:10px;padding:14px;flex-wrap:wrap}
+nav a{color:var(--fig);text-decoration:none;font-weight:600;background:var(--blush);padding:8px 16px;border-radius:999px}
+.container{max-width:1100px;margin:auto;padding:14px 18px}
+.hero{background:linear-gradient(135deg,var(--fig),var(--plum));color:#fff;padding:28px 24px;border-radius:26px}
+.hero h2{margin:0 0 6px}
+.hero p{margin:0 0 16px;opacity:.9}
+button{background:var(--fig);color:#fff;border:0;padding:12px 20px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
+.hero button{background:var(--honey);color:var(--plum)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+h2.t{color:var(--plum);margin:26px 0 10px}
+.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.cat{background:#fff;color:var(--text);padding:14px;border-radius:20px;font-weight:600;border:2px solid var(--blush)}
+.cat.active{background:var(--blush);border-color:var(--rose);color:var(--plum)}
+input,select,textarea{width:100%;padding:13px 16px;margin:7px 0;border:2px solid var(--blush);border-radius:16px;font:inherit;background:#fff;color:var(--text)}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:8px}
+.card{background:#fff;padding:10px;border-radius:22px;box-shadow:0 6px 18px rgba(138,75,111,.12)}
+.card img{width:100%;height:145px;object-fit:cover;border-radius:16px}
+.card h3{margin:10px 4px 4px;font-size:16px}
+.card .price{color:var(--leaf-d);font-weight:800;margin:0 4px}
+.card small,.card p{margin:4px;display:block;color:var(--muted)}
+.card a{text-decoration:none}
+.card button{width:100%;margin-top:6px}
+button.danger{background:#fff;color:#a5434f;border:2px solid var(--rose)}
+.form{background:#fff;padding:20px;border-radius:26px;margin-top:26px;box-shadow:0 6px 18px rgba(138,75,111,.12)}
+.form h2{margin-top:0;color:var(--plum)}
+.photo-label{display:block;margin:10px 0 0;font-weight:600;color:var(--fig)}
+.preview{width:100%;max-height:220px;object-fit:cover;border-radius:16px;margin:6px 0}
+.error{color:#a5434f;font-size:14px;min-height:18px}
+.notice{background:var(--honey);color:var(--plum);padding:14px 18px;border-radius:18px;margin:14px 0}
+.empty{text-align:center;color:var(--muted);grid-column:1/-1;padding:30px 0}
+footer{text-align:center;background:var(--plum);color:#fff;padding:26px;margin-top:34px;border-radius:30px 30px 0 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--plum);color:#fff;padding:12px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:10;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr)}.categories{grid-template-columns:repeat(7,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🍇 ANJIR MARKET</div>
+<p>Buxoroning mehribon onlayn bozori</p>
+</header>
+
+<nav>
+<a href="#home">Bosh sahifa</a>
+<a href="#products">E'lonlar</a>
+<a href="#add">E'lon joylash</a>
+</nav>
+
+<div class="container" id="home">
+
+<div class="notice" id="setup" hidden>Firebase hali ulanmagan. Kodning boshidagi <b>firebaseConfig</b> ni to'ldiring.</div>
+
+<section class="hero">
+<h2>O'zing sot, o'zing xarid qil!</h2>
+<p>Buxoro viloyati bo'ylab minglab imkoniyatlar.</p>
+<button type="button" id="goAdd">E'lon joylash +</button>
+</section>
+
+<h2 class="t">Kategoriyalar</h2>
+<div class="categories" id="cats">
+<button type="button" class="cat active" data-cat="">🔎<br>Barchasi</button>
+<button type="button" class="cat" data-cat="Elektronika">📱<br>Elektronika</button>
+<button type="button" class="cat" data-cat="Kiyim">👕<br>Kiyim</button>
+<button type="button" class="cat" data-cat="Transport">🚗<br>Transport</button>
+<button type="button" class="cat" data-cat="Uy jihozlari">🏠<br>Uy jihozlari</button>
+<button type="button" class="cat" data-cat="Bolalar">🧸<br>Bolalar</button>
+<button type="button" class="cat" data-cat="Boshqa">📦<br>Boshqa</button>
+</div>
+
+<h2 class="t" id="products">E'lonlar</h2>
+<input id="search" placeholder="Mahsulot qidirish...">
+<div class="products" id="list"><p class="empty">Yuklanmoqda...</p></div>
+
+<section class="form" id="add">
+<h2>➕ E'lon joylashtirish</h2>
+<input id="name" maxlength="80" placeholder="Mahsulot nomi">
+<input id="price" type="number" min="1" placeholder="Narxi (so'm)">
+<select id="category">
+<option>Elektronika</option><option>Kiyim</option><option>Transport</option>
+<option>Uy jihozlari</option><option>Bolalar</option><option>Boshqa</option>
+</select>
+<select id="district">
+<option>Buxoro shahri</option><option>Buxoro tumani</option>
+<option>Kogon shahri</option><option>Kogon tumani</option>
+<option>G'ijduvon tumani</option><option>Vobkent tumani</option>
+<option>Shofirkon tumani</option><option>Romitan tumani</option>
+<option>Jondor tumani</option><option>Olot tumani</option>
+<option>Qorako'l tumani</option><option>Qorovulbozor tumani</option>
+<option>Peshku tumani</option>
+</select>
+<input id="seller" maxlength="40" placeholder="Ismingiz">
+<input id="phone" type="tel" placeholder="Telefon: +998901234567">
+<label class="photo-label" for="photo">📷 Rasm tanlash (ixtiyoriy)</label>
+<input id="photo" type="file" accept="image/*">
+<img id="preview" class="preview" alt="" hidden>
+<textarea id="description" maxlength="500" placeholder="Mahsulot haqida ma'lumot"></textarea>
+<div class="error" id="error" role="alert"></div>
+<button type="button" id="submit">E'lonni joylashtirish</button>
+</section>
+</div>
+
+<footer>
+<h2>🍇 ANJIR MARKET</h2>
+<p>Buxoro viloyatining onlayn savdo maydoni</p>
+<p>© 2026 ANJIR MARKET</p>
+</footer>
+
+<div id="toast" role="status"></div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,addDoc,deleteDoc,doc,onSnapshot,query,orderBy,limit,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* 1-QADAM: Firebase konsolidan olgan sozlamalaringizni shu yerga qo'ying */
+const firebaseConfig={
+  apiKey:"AIzaSyA0IZmI60X5A8EBoL_oillkPtT4_1kCfF4",
+  authDomain:"anjir-market-42958.firebaseapp.com",
+  projectId:"anjir-market-42958",
+  storageBucket:"anjir-market-42958.firebasestorage.app",
+  messagingSenderId:"391692863476",
+  appId:"1:391692863476:web:3572985d5c6536558a9ba1"
+};
+
+const $=id=>document.getElementById(id);
+let products=[],selectedCategory="",uid=null,toastTimer,photoData="";
+
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2800);}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function cleanPhone(s){return String(s).replace(/[^\d+]/g,"");}
+function validPhone(s){const d=cleanPhone(s).replace(/\D/g,"");return d.length>=9&&d.length<=15;}
+function validUrl(u){return /^(https?:\/\/|data:image\/jpeg;base64,)/i.test(u||"");}
+function compress(file){
+  return new Promise((res,rej)=>{
+    const img=new Image(),url=URL.createObjectURL(file);
+    img.onload=()=>{
+      let max=800,q=0.7,out="";
+      for(let i=0;i<4;i++){
+        const k=Math.min(1,max/Math.max(img.width,img.height));
+        const c=document.createElement("canvas");
+        c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+        c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+        out=c.toDataURL("image/jpeg",q);
+        if(out.length<=280000)break;
+        max-=150;q-=0.1;
+      }
+      URL.revokeObjectURL(url);
+      out.length<=290000?res(out):rej();
+    };
+    img.onerror=()=>rej();
+    img.src=url;
+  });
+}
+
+function render(){
+  const q=$("search").value.toLowerCase().trim();
+  const items=products.filter(p=>p.name.toLowerCase().includes(q)&&(!selectedCategory||p.category===selectedCategory));
+  $("list").innerHTML=items.map(p=>{
+    const img=validUrl(p.photo)?esc(p.photo):"https://placehold.co/400x300/fbeef0/8a4b6f?text=ANJIR";
+    const own=uid&&p.ownerUid===uid;
+    return `<div class="card">
+<img src="${img}" alt="${esc(p.name)}" onerror="this.onerror=null;this.src='https://placehold.co/400x300/fbeef0/8a4b6f?text=ANJIR'">
+<h3>${esc(p.name)}</h3>
+<div class="price">${Number(p.price).toLocaleString()} so'm</div>
+<small>📍 ${esc(p.district)}</small>
+<p>${esc(p.description||"")}</p>
+<small>👤 ${esc(p.seller)}</small>
+<a href="tel:${esc(cleanPhone(p.phone))}"><button type="button">Sotuvchiga qo'ng'iroq</button></a>
+${own?`<button type="button" class="danger" data-del="${esc(p.id)}">O'chirish</button>`:""}
+</div>`;}).join("")||'<p class="empty">Hozircha e\'lonlar yo\'q. Birinchi bo\'ling! 🍃</p>';
+}
+
+if(false){
+  $("setup").hidden=false;
+  $("list").innerHTML='<p class="empty">Firebase ulanmagan.</p>';
+}else{
+  const app=initializeApp(firebaseConfig);
+  const auth=getAuth(app);
+  const db=getFirestore(app);
+
+  onAuthStateChanged(auth,u=>{uid=u?u.uid:null;render();});
+  signInAnonymously(auth).catch(()=>toast("Kirishda xato. Anonymous kirish yoqilganini tekshiring."));
+
+  onSnapshot(query(collection(db,"products"),orderBy("createdAt","desc"),limit(60)),
+    snap=>{products=snap.docs.map(d=>({id:d.id,...d.data()}));render();},
+    ()=>{$("list").innerHTML='<p class="empty">E\'lonlarni yuklab bo\'lmadi. Firestore qoidalarini tekshiring.</p>';});
+
+  $("submit").onclick=async()=>{
+    const name=$("name").value.trim(),price=Number($("price").value),
+      seller=$("seller").value.trim(),phone=$("phone").value.trim(),photo=photoData;
+    const err=$("error");
+    if(!name||!seller||!phone||!price||price<=0){err.textContent="Nom, narx, ism va telefonni to'ldiring.";return;}
+    if(!validPhone(phone)){err.textContent="Telefon raqami noto'g'ri. Kamida 9 ta raqam kiriting.";return;}
+    if(!uid){err.textContent="Bir soniya kuting va qayta urinib ko'ring.";return;}
+    err.textContent="";
+    $("submit").disabled=true;
+    try{
+      await addDoc(collection(db,"products"),{
+        name,price,seller,phone:cleanPhone(phone),photo,
+        category:$("category").value,district:$("district").value,
+        description:$("description").value.trim(),
+        ownerUid:uid,createdAt:serverTimestamp()
+      });
+      ["name","price","seller","phone","photo","description"].forEach(i=>$(i).value="");
+      photoData="";$("preview").hidden=true;
+      toast("E'lon joylashtirildi! 🍇");
+      $("products").scrollIntoView();
+    }catch(e){toast("E'lonni joylab bo'lmadi. Qoidalarni tekshiring.");}
+    $("submit").disabled=false;
+  };
+
+  $("list").addEventListener("click",async e=>{
+    const b=e.target.closest("[data-del]");
+    if(!b||!confirm("E'lonni o'chirasizmi?"))return;
+    try{await deleteDoc(doc(db,"products",b.dataset.del));toast("E'lon o'chirildi.");}
+    catch(_){toast("O'chirib bo'lmadi.");}
+  });
+}
+
+$("cats").addEventListener("click",e=>{
+  const b=e.target.closest(".cat");if(!b)return;
+  selectedCategory=b.dataset.cat;
+  document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x===b));
+  render();$("products").scrollIntoView();
+});
+$("search").addEventListener("input",render);
+$("photo").addEventListener("change",async e=>{
+  const f=e.target.files[0];
+  photoData="";$("preview").hidden=true;
+  if(!f)return;
+  if(!f.type.startsWith("image/")){$("error").textContent="Faqat rasm faylini tanlang.";e.target.value="";return;}
+  try{
+    photoData=await compress(f);
+    $("preview").src=photoData;$("preview").hidden=false;
+    $("error").textContent="";
+  }catch(_){
+    $("error").textContent="Rasmni tayyorlab bo'lmadi. Boshqa rasm tanlang.";
+    e.target.value="";
+  }
+});
+$("goAdd").onclick=()=>$("add").scrollIntoView();
+</script>
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+</script>
+</body>
+</html>

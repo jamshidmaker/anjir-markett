@@ -1,0 +1,15 @@
+{
+  "name": "Anjir Market",
+  "short_name": "Anjir",
+  "description": "Buxoroning onlayn bozori",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf6",
+  "theme_color": "#8a4b6f",
+  "lang": "uz",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
